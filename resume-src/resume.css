@@ -73,3 +73,27 @@ body.en { font-size: 8.9pt; }
 .head { align-items: center; }
 .head__id { display: flex; align-items: center; gap: 12pt; }
 .photo { width: 22mm; height: 24mm; object-fit: cover; object-position: center 20%; border-radius: 3mm; border: .8pt solid var(--line); }
+
+/* Roomier spacing for readability */
+body { line-height: 1.62; }
+body.zh { line-height: 1.72; }
+section { margin-top: 12pt; }
+h2 { margin-bottom: 7pt; }
+.job { margin-bottom: 8pt; }
+li { margin-bottom: 3pt; }
+.grid2 { gap: 7pt 16pt; }
+.proj { gap: 8pt 16pt; }
+.case { padding: 9pt 11pt; }
+.goals p + p { margin-top: 5pt; }
+.tags { gap: 4pt 10pt; }
+.plain li { margin-bottom: 3.5pt; }
+/* Let long jobs flow across pages instead of leaving a gap; keep a title with its first bullet */
+.job { break-inside: auto; }
+.job__top { break-after: avoid; }
+li { break-inside: avoid; }
+/* Middle ground: roomier than before, still two pages */
+body { line-height: 1.56; }
+body.zh { line-height: 1.64; }
+section { margin-top: 10pt; }
+.job { margin-bottom: 6.5pt; }
+li { margin-bottom: 2.5pt; }
