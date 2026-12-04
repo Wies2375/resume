@@ -115,5 +115,26 @@
     });
   });
 
+  // ---- Demo screenshot switcher + lightbox ----
+  document.querySelectorAll('.demo__media').forEach(function (m) {
+    const tabs = m.querySelectorAll('.shot');
+    const imgs = m.querySelectorAll('.demo__img');
+    tabs.forEach(function (b) {
+      b.addEventListener('click', function () {
+        const i = Number(b.dataset.shot);
+        tabs.forEach(function (x) { x.classList.toggle('is-active', x === b); });
+        imgs.forEach(function (x, k) { x.classList.toggle('is-active', k === i); });
+      });
+    });
+  });
+  const lb = document.getElementById('lightbox');
+  if (lb && lb.showModal) {
+    const lbImg = lb.querySelector('img');
+    document.querySelectorAll('[data-zoom]').forEach(function (img) {
+      img.addEventListener('click', function () { lbImg.src = img.src; lbImg.alt = img.alt; lb.showModal(); });
+    });
+    lb.addEventListener('click', function () { lb.close(); });
+  }
+
   document.getElementById('year').textContent = new Date().getFullYear();
 })();

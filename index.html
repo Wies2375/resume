@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=9" />
+  <link rel="stylesheet" href="css/style.css?v=11" />
 </head>
 <body>
 
@@ -241,6 +241,7 @@
         <span class="tag"><span class="zh">Side Project・動手實作</span><span class="en">Side project · Hands-on</span></span>
         <h3><span class="zh">自主打造 AI 資料應用</span><span class="en">Self-built AI data apps</span></h3>
         <p><span class="zh">自建 n8n 客服機器人流程，以 Tableau MCP Server 串接 GitHub Copilot、Claude 等，儀表板 Chat Bot 平台、語意層驗證平台等，向客戶展示資料分析應用情境。</span><span class="en">Built an n8n customer-service bot, connected Tableau MCP Server to GitHub Copilot, Claude and other tools, and made a dashboard chatbot platform and a semantic-layer checking platform — all to show clients what data analytics can do in real life.</span></p>
+        <a class="card__link" href="#demos"><span class="zh">看 Demo 畫面 ↓</span><span class="en">See the demos ↓</span></a>
       </article>
       <article class="card card--project reveal">
         <span class="tag"><span class="zh">金融業・RPA + Tableau</span><span class="en">Finance · RPA + Tableau</span></span>
@@ -274,6 +275,97 @@
         </div>
       </article>
     </div>
+
+    <!-- ============ AI APP DEMOS ============ -->
+    <div class="section__head section__head--gap reveal" id="demos">
+      <p class="eyebrow"><span class="zh">AI 應用 Demo</span><span class="en">AI app demos</span></p>
+      <h2><span class="zh">動手打造的 AI 資料應用</span><span class="en">AI data apps I built</span></h2>
+      <p class="section__sub"><span class="zh">以範例資料展示，向客戶說明 AI 如何接上既有的 BI 與資料。</span><span class="en">Built with sample data to show clients how AI can work with the BI and data they already have.</span></p>
+    </div>
+
+    <article class="demo reveal">
+      <div class="demo__text">
+        <span class="tag">Tableau MCP × LLM</span>
+        <h3>Tableau Chatbot Agent<small><span class="zh">與儀表板對話</span><span class="en">Talk to your dashboard</span></small></h3>
+        <p><span class="zh">在 Tableau 儀表板旁加上 AI 對話框。用自然語言提問，Agent 透過 Tableau MCP Server 查詢儀表板背後的資料，直接回答、列出明細，或畫出趨勢圖。</span><span class="en">An AI chat panel that sits next to a Tableau dashboard. Ask in plain language, and the agent queries the data behind the dashboard through Tableau MCP Server — then answers, lists the details or draws a trend chart.</span></p>
+        <ul class="demo__list zh">
+          <li>問「哪個倉庫缺貨最嚴重？」，回答 Warehouse 002 並列出受影響的品項。</li>
+          <li>指定三項產品看庫存趨勢，自動產生月度趨勢圖。</li>
+          <li>每個回答都標示資料更新時間，讓使用者知道資料夠不夠新。</li>
+        </ul>
+        <ul class="demo__list en">
+          <li>Ask "Which warehouse has the worst stock-outs?" and it answers Warehouse 002 with the affected items.</li>
+          <li>Name three products and it draws their monthly stock trend.</li>
+          <li>Every answer shows when the data was last updated, so users know how fresh it is.</li>
+        </ul>
+      </div>
+      <div class="demo__media">
+        <div class="shots">
+          <button class="shot is-active" data-shot="0"><span class="zh">缺貨分析</span><span class="en">Stock-outs</span></button>
+          <button class="shot" data-shot="1"><span class="zh">庫存趨勢</span><span class="en">Stock trend</span></button>
+        </div>
+        <figure class="demo__frame">
+          <img class="demo__img is-active" src="assets/demo-chatbot-overview.webp" width="1587" height="789" loading="lazy" data-zoom
+               alt="Tableau Chatbot Agent：詢問哪個倉庫缺貨最嚴重，Agent 回答 Warehouse 002 並列出品項" />
+          <img class="demo__img" src="assets/demo-chatbot-trend.webp" width="1520" height="799" loading="lazy" data-zoom
+               alt="Tableau Chatbot Agent：要求三項產品的庫存趨勢，Agent 產生月度趨勢圖" />
+          <figcaption><span class="zh">實際系統畫面・範例資料・點圖放大</span><span class="en">Real screens · sample data · click to zoom</span></figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <article class="demo demo--flip reveal">
+      <div class="demo__text">
+        <span class="tag"><span class="zh">語意層 × LLM 評測</span><span class="en">Semantic layer × LLM evaluation</span></span>
+        <h3>Headless Analytics Bench<small><span class="zh">語意層實證台</span><span class="en">Semantic-layer test bench</span></small></h3>
+        <p><span class="zh">同一個問題，同時走兩條路徑作答：一條直接查資料，一條加上語意層（指標定義與業務規則）。並排比較，就能看出語意層有沒有讓答案更正確。</span><span class="en">One question, answered two ways at the same time: once straight from the data, and once with a semantic layer (metric definitions and business rules). Side by side, you can see whether the semantic layer really makes answers more accurate.</span></p>
+        <ul class="demo__list zh">
+          <li>並排比較兩邊的答案、圖表與實際查詢，差在哪裡一目了然。</li>
+          <li>語意治理台：業務規則與欄位說明分版本發布，每次比較都能重現。</li>
+          <li>答錯可以回報 → 修正定義 → 加成驗證題，之後每次更新自動重測。</li>
+        </ul>
+        <ul class="demo__list en">
+          <li>Compare the answers, charts and actual queries side by side — the gap is easy to spot.</li>
+          <li>Semantic governance: business rules and field notes are published as versions, so every comparison can be replayed.</li>
+          <li>Wrong answers can be reported, fixed and turned into test questions that re-run after every update.</li>
+        </ul>
+      </div>
+      <div class="demo__media">
+        <figure class="demo__frame">
+          <div class="bench" aria-label="Headless Analytics Bench 示意畫面">
+            <div class="bench__bar"><i></i><i></i><i></i><span><span class="zh">實證台</span><span class="en">Bench</span></span></div>
+            <div class="bench__ask"><span class="zh">上一季哪個客戶區隔表現最好？</span><span class="en">Which customer segment performed best last quarter?</span></div>
+            <div class="bench__cols">
+              <div class="bench__col">
+                <p class="bench__path"><span class="zh">路徑 A・無語意層</span><span class="en">Path A · no semantic layer</span></p>
+                <p class="bench__ans">Consumer</p>
+                <div class="bars">
+                  <div class="bar"><span>Consumer</span><b style="--w:100%"></b><em>$1.16M</em></div>
+                  <div class="bar"><span>Corporate</span><b style="--w:61%"></b><em>$0.71M</em></div>
+                  <div class="bar"><span>Home Office</span><b style="--w:37%"></b><em>$0.43M</em></div>
+                </div>
+                <code>SUM(Sales)</code>
+                <p class="bench__flag bench__flag--warn"><span class="zh">⚠ 用了銷售額，但沒說明</span><span class="en">⚠ Used sales without saying so</span></p>
+              </div>
+              <div class="bench__col bench__col--ok">
+                <p class="bench__path"><span class="zh">路徑 B・有語意層</span><span class="en">Path B · with semantic layer</span></p>
+                <p class="bench__ans">Home Office</p>
+                <div class="bars">
+                  <div class="bar"><span>Home Office</span><b style="--w:100%"></b><em>14.0%</em></div>
+                  <div class="bar"><span>Corporate</span><b style="--w:93%"></b><em>13.0%</em></div>
+                  <div class="bar"><span>Consumer</span><b style="--w:82%"></b><em>11.5%</em></div>
+                </div>
+                <code>SUM(Profit) / SUM(Sales)</code>
+                <p class="bench__flag bench__flag--ok"><span class="zh">✓ 依指標字典，區隔表現以利潤率計算</span><span class="en">✓ Per the metric dictionary, segment performance = profit margin</span></p>
+              </div>
+            </div>
+          </div>
+          <figcaption><span class="zh">示意畫面・數字為範例</span><span class="en">Illustration · sample numbers</span></figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <dialog class="lightbox" id="lightbox" aria-label="Image preview"><img alt="" /><button class="lightbox__close" aria-label="Close">×</button></dialog>
 
   </div>
 </section>
@@ -433,6 +525,6 @@
   </div>
 </div>
 
-<script src="js/main.js?v=9"></script>
+<script src="js/main.js?v=11"></script>
 </body>
 </html>
