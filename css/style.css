@@ -367,3 +367,8 @@ a.pop__row:hover { background: var(--tint); }
 
 /* Keep heading phrases together: wrap only between them */
 .nw { display: inline-block; }
+
+/* Resume download rows */
+.pop__icon--doc { background: var(--accent-soft); color: var(--accent-dark); font-size: .78rem; font-weight: 800; }
+.pop__dl { color: var(--accent); font-weight: 800; padding: 0 6px; }
+a.pop__row:hover .pop__dl { color: var(--accent-dark); }

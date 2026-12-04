@@ -56,32 +56,33 @@
     els.forEach(function (el) { el.classList.add('in'); });
   }
 
-  // ---- Contact popover ----
-  const cBtns = document.querySelectorAll('.js-contact');
+  // ---- Popovers (contact, resume download): a button opens the panel named by aria-controls ----
+  const pBtns = document.querySelectorAll('.js-pop');
   const cPop = document.getElementById('contactPop');
-  let anchor = null;
+  let anchor = null, openPanel = null;
   function place() {
     const r = anchor.getBoundingClientRect();
-    const w = cPop.offsetWidth;
-    cPop.style.top = (r.bottom + 10) + 'px';
-    cPop.style.left = Math.max(12, Math.min(r.left, window.innerWidth - w - 12)) + 'px';
+    const w = openPanel.offsetWidth;
+    openPanel.style.top = (r.bottom + 10) + 'px';
+    openPanel.style.left = Math.max(12, Math.min(r.left, window.innerWidth - w - 12)) + 'px';
   }
   function setPop(btn) {
-    cBtns.forEach(function (b) { b.setAttribute('aria-expanded', String(b === btn)); });
+    if (openPanel) openPanel.hidden = true;
+    pBtns.forEach(function (b) { b.setAttribute('aria-expanded', String(b === btn)); });
     anchor = btn;
-    cPop.hidden = !btn;
-    if (btn) place();
+    openPanel = btn ? document.getElementById(btn.getAttribute('aria-controls')) : null;
+    if (openPanel) { openPanel.hidden = false; place(); }
   }
-  cBtns.forEach(function (b) {
+  pBtns.forEach(function (b) {
     b.addEventListener('click', function (e) {
       e.stopPropagation();
-      setPop(anchor === b && !cPop.hidden ? null : b);
+      setPop(anchor === b && openPanel && !openPanel.hidden ? null : b);
     });
   });
-  document.addEventListener('click', function (e) { if (!cPop.hidden && !cPop.contains(e.target)) setPop(null); });
+  document.addEventListener('click', function (e) { if (openPanel && !openPanel.contains(e.target)) setPop(null); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setPop(null); });
-  window.addEventListener('scroll', function () { if (!cPop.hidden) place(); }, { passive: true });
-  window.addEventListener('resize', function () { if (!cPop.hidden) setPop(null); });
+  window.addEventListener('scroll', function () { if (openPanel) place(); }, { passive: true });
+  window.addEventListener('resize', function () { if (openPanel) setPop(null); });
   cPop.querySelectorAll('[data-copy]').forEach(function (b) {
     b.addEventListener('click', function () {
       const zh = root.dataset.lang === 'zh';

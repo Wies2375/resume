@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=8" />
+  <link rel="stylesheet" href="css/style.css?v=9" />
 </head>
 <body>
 
@@ -36,7 +36,7 @@
       <button class="lang-toggle" id="langToggle" aria-label="Switch language">
         <span class="zh">EN</span><span class="en">中文</span>
       </button>
-      <button class="btn btn--primary btn--sm js-contact" aria-haspopup="true" aria-expanded="false" aria-controls="contactPop"><span class="zh">聯絡我</span><span class="en">Contact</span></button>
+      <button class="btn btn--primary btn--sm js-contact js-pop" aria-haspopup="true" aria-expanded="false" aria-controls="contactPop"><span class="zh">聯絡我</span><span class="en">Contact</span></button>
       <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
     </div>
   </div>
@@ -60,8 +60,11 @@
       </p>
       <div class="hero__cta">
         <a href="#projects" class="btn btn--primary"><span class="zh">看代表專案</span><span class="en">See featured work</span></a>
-        <button class="btn btn--ghost js-contact" aria-haspopup="true" aria-expanded="false" aria-controls="contactPop">
+        <button class="btn btn--ghost js-contact js-pop" aria-haspopup="true" aria-expanded="false" aria-controls="contactPop">
           <span class="zh">與我聯繫</span><span class="en">Get in touch</span>
+        </button>
+        <button class="btn btn--ghost js-pop" aria-haspopup="true" aria-expanded="false" aria-controls="resumePop">
+          <span class="zh">下載履歷</span><span class="en">Download résumé</span>
         </button>
       </div>
       <ul class="hero__tags">
@@ -403,6 +406,20 @@
   </div>
 </footer>
 
+<!-- Resume download popover -->
+<div class="pop__panel" id="resumePop" hidden>
+  <a class="pop__row" href="assets/Wies-Chang-Resume-ZH.pdf" download="張維羽_履歷.pdf">
+    <span class="pop__icon pop__icon--doc">中</span>
+    <span class="pop__text"><b><span class="zh">中文履歷</span><span class="en">Chinese résumé</span></b><small>PDF・A4 2 <span class="zh">頁</span><span class="en">pages</span></small></span>
+    <span class="pop__dl" aria-hidden="true">↓</span>
+  </a>
+  <a class="pop__row" href="assets/Wies-Chang-Resume-EN.pdf" download="Wies_Chang_Resume.pdf">
+    <span class="pop__icon pop__icon--doc">EN</span>
+    <span class="pop__text"><b><span class="zh">英文履歷</span><span class="en">English résumé</span></b><small>PDF・A4 2 <span class="zh">頁</span><span class="en">pages</span></small></span>
+    <span class="pop__dl" aria-hidden="true">↓</span>
+  </a>
+</div>
+
 <!-- Contact popover (shared by nav + hero buttons) -->
 <div class="pop__panel" id="contactPop" hidden>
   <a class="pop__row" id="linkedinLink" href="https://www.linkedin.com/in/wies-chang-58651a168" target="_blank" rel="noopener">
@@ -416,6 +433,6 @@
   </div>
 </div>
 
-<script src="js/main.js?v=8"></script>
+<script src="js/main.js?v=9"></script>
 </body>
 </html>
