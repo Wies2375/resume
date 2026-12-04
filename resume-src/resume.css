@@ -68,3 +68,8 @@ li::marker { color: var(--accent); }
 .page-break { break-before: page; }
 
 body.en { font-size: 8.9pt; }
+
+/* Header photo */
+.head { align-items: center; }
+.head__id { display: flex; align-items: center; gap: 12pt; }
+.photo { width: 22mm; height: 24mm; object-fit: cover; object-position: center 20%; border-radius: 3mm; border: .8pt solid var(--line); }
