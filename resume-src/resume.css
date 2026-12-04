@@ -97,3 +97,6 @@ body.zh { line-height: 1.64; }
 section { margin-top: 10pt; }
 .job { margin-bottom: 6.5pt; }
 li { margin-bottom: 2.5pt; }
+
+/* Clickable links in the PDF */
+a.link { color: var(--accent); font-weight: 600; white-space: nowrap; }
