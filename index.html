@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=11" />
+  <link rel="stylesheet" href="css/style.css?v=12" />
 </head>
 <body>
 
@@ -322,34 +322,8 @@
       </div>
       <div class="demo__media">
         <figure class="demo__frame">
-          <div class="bench" aria-label="Headless Analytics Bench 示意畫面">
-            <div class="bench__bar"><i></i><i></i><i></i><span><span class="zh">實證台</span><span class="en">Bench</span></span></div>
-            <div class="bench__ask"><span class="zh">上一季哪個客戶區隔表現最好？</span><span class="en">Which customer segment performed best last quarter?</span></div>
-            <div class="bench__cols">
-              <div class="bench__col">
-                <p class="bench__path"><span class="zh">路徑 A・無語意層</span><span class="en">Path A · no semantic layer</span></p>
-                <p class="bench__ans">Consumer</p>
-                <div class="bars">
-                  <div class="bar"><span>Consumer</span><b style="--w:100%"></b><em>$1.16M</em></div>
-                  <div class="bar"><span>Corporate</span><b style="--w:61%"></b><em>$0.71M</em></div>
-                  <div class="bar"><span>Home Office</span><b style="--w:37%"></b><em>$0.43M</em></div>
-                </div>
-                <code>SUM(Sales)</code>
-                <p class="bench__flag bench__flag--warn"><span class="zh">⚠ 用了銷售額，但沒說明</span><span class="en">⚠ Used sales without saying so</span></p>
-              </div>
-              <div class="bench__col bench__col--ok">
-                <p class="bench__path"><span class="zh">路徑 B・有語意層</span><span class="en">Path B · with semantic layer</span></p>
-                <p class="bench__ans">Home Office</p>
-                <div class="bars">
-                  <div class="bar"><span>Home Office</span><b style="--w:100%"></b><em>14.0%</em></div>
-                  <div class="bar"><span>Corporate</span><b style="--w:93%"></b><em>13.0%</em></div>
-                  <div class="bar"><span>Consumer</span><b style="--w:82%"></b><em>11.5%</em></div>
-                </div>
-                <code>SUM(Profit) / SUM(Sales)</code>
-                <p class="bench__flag bench__flag--ok"><span class="zh">✓ 依指標字典，區隔表現以利潤率計算</span><span class="en">✓ Per the metric dictionary, segment performance = profit margin</span></p>
-              </div>
-            </div>
-          </div>
+          <img class="demo__img is-active" src="assets/demo-bench.webp" width="2000" height="1806" loading="lazy" data-zoom
+               alt="Headless Analytics Bench 示意畫面：同一個問題，左側無語意層答「消費者」，右側有語意層依利潤率答「家庭辦公室」" />
           <figcaption><span class="zh">示意畫面・數字為範例</span><span class="en">Illustration · sample numbers</span></figcaption>
         </figure>
       </div>
@@ -515,6 +489,6 @@
   </div>
 </div>
 
-<script src="js/main.js?v=11"></script>
+<script src="js/main.js?v=12"></script>
 </body>
 </html>

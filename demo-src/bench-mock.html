@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<title>Headless Analytics Bench — mock</title>
+<!-- Illustrative recreation of the Bench UI for the portfolio site. Numbers are sample values. -->
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Segoe UI", "Noto Sans TC", "Microsoft JhengHei", sans-serif; color: #0a0a0a; background: #eceae7; font-size: 14px; line-height: 1.5; }
+  .win { width: 1360px; margin: 28px auto; background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 18px 50px -18px rgba(0,0,0,.35); }
+  .chrome { display: flex; align-items: center; gap: 14px; padding: 12px 16px; background: #f3f3f3; border-bottom: 1px solid #e5e5e5; }
+  .dots { display: flex; gap: 7px; } .dots i { width: 12px; height: 12px; border-radius: 50%; background: #ff5f57; } .dots i:nth-child(2){background:#febc2e} .dots i:nth-child(3){background:#28c840}
+  .url { flex: 1; max-width: 560px; margin: 0 auto; background: #fff; border: 1px solid #e5e5e5; border-radius: 8px; padding: 5px 12px; font-size: 12.5px; color: #525252; }
+  .url b { color: #0a0a0a; font-weight: 500; }
+
+  header { border-bottom: 1px solid #e5e5e5; }
+  .bar { max-width: 1120px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 56px; padding: 0 8px; }
+  nav { display: flex; gap: 4px; }
+  nav a { padding: 6px 12px; border-radius: 6px; font-size: 14px; color: #404040; text-decoration: none; }
+  nav a.on { background: #f5f5f5; color: #0a0a0a; font-weight: 600; }
+  .who { display: flex; align-items: center; gap: 12px; font-size: 13px; text-align: right; }
+  .who small { display: block; color: #737373; font-size: 11.5px; }
+  .btn-o { border: 1px solid #e5e5e5; border-radius: 6px; padding: 5px 12px; font-size: 13px; background: #fff; }
+
+  main { max-width: 1120px; margin: 0 auto; padding: 28px 8px 36px; }
+  h1 { font-size: 24px; font-weight: 700; letter-spacing: -.01em; }
+  .src { color: #737373; font-size: 13.5px; margin-top: 2px; }
+  .ask { margin-top: 18px; border: 1px solid #e5e5e5; border-radius: 8px; padding: 12px 14px; min-height: 64px; font-size: 15px; }
+  .ctl { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; font-size: 12.5px; color: #737373; }
+  .ctl label { display: inline-flex; align-items: center; gap: 6px; margin-left: 14px; }
+  .ctl label i { width: 14px; height: 14px; border: 1px solid #a3a3a3; border-radius: 3px; display: inline-block; }
+  .send { background: #171717; color: #fff; border-radius: 6px; padding: 7px 18px; font-size: 13.5px; font-weight: 500; }
+  .sugg { margin-top: 14px; font-size: 12.5px; color: #737373; }
+  .chips { display: flex; gap: 8px; margin-top: 6px; }
+  .chips span { border: 1px solid #e5e5e5; border-radius: 999px; padding: 4px 12px; font-size: 12.5px; color: #404040; background: #fafafa; }
+
+  .meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 22px; font-size: 12.5px; }
+  .pill { border: 1px solid #e5e5e5; border-radius: 6px; padding: 3px 9px; color: #404040; background: #fff; }
+  .pill.blue { border-color: #bfdbfe; background: #eff6ff; color: #1d4ed8; }
+  .diff { margin-top: 10px; border: 1px solid #fcd9a8; background: #fff7ed; border-radius: 8px; padding: 9px 13px; font-size: 13.5px; color: #7c2d12; }
+  .diff span { opacity: .75; margin-left: 4px; }
+
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 14px; }
+  .panel { border: 1px solid #e5e5e5; border-radius: 10px; padding: 18px 20px; }
+  .panel.ok { border-color: #bbf7d0; box-shadow: 0 0 0 3px #f0fdf4; }
+  .ph { font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+  .ph em { font-style: normal; font-size: 11.5px; font-weight: 500; border-radius: 999px; padding: 1px 8px; }
+  .ph em.g { background: #f5f5f5; color: #525252; } .ph em.v { background: #dcfce7; color: #166534; }
+  .psub { font-size: 12px; color: #737373; margin-top: 2px; }
+  .lbl { margin-top: 16px; font-size: 11px; font-weight: 600; letter-spacing: .08em; color: #737373; }
+  .concl { margin-top: 4px; font-size: 15.5px; line-height: 1.6; }
+  .concl b { background: #fef9c3; padding: 0 3px; border-radius: 3px; }
+  .ok .concl b { background: #dcfce7; }
+  pre { margin-top: 6px; background: #f5f5f5; border-radius: 6px; padding: 8px 11px; font-family: Consolas, "Cascadia Mono", monospace; font-size: 12.5px; color: #262626; white-space: pre-wrap; }
+  table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 13px; }
+  th { text-align: left; font-size: 11.5px; color: #737373; font-weight: 500; border-bottom: 1px solid #e5e5e5; padding: 4px 0; }
+  td { border-bottom: 1px solid #f0f0f0; padding: 5px 0; font-variant-numeric: tabular-nums; }
+  td:last-child, th:last-child { text-align: right; }
+  .chart { margin-top: 8px; border: 1px solid #f0f0f0; border-radius: 8px; padding: 12px 14px 8px; }
+  .ct { font-size: 12px; color: #525252; margin-bottom: 8px; display: flex; justify-content: space-between; }
+  .ct small { color: #a3a3a3; }
+  .row { display: grid; grid-template-columns: 76px 1fr 64px; align-items: center; gap: 8px; margin-bottom: 7px; font-size: 12.5px; }
+  .row b { height: 16px; border-radius: 3px; background: #94a3b8; width: var(--w); }
+  .ok .row b { background: #16a34a; }
+  .row span:last-child { text-align: right; font-variant-numeric: tabular-nums; color: #262626; }
+  .why { margin-top: 4px; font-size: 12.5px; color: #737373; line-height: 1.7; }
+  .why .warn { color: #b45309; }
+  .foot { margin-top: 18px; font-size: 11.5px; color: #a3a3a3; text-align: right; }
+</style>
+</head>
+<body>
+<div class="win">
+  <div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="url"><b>headless-analytics-bench.vercel.app</b>/bench</div></div>
+  <header>
+    <div class="bar">
+      <nav><a class="on">實證台</a><a>語意治理台</a><a>指標字典</a><a>資料來源管理</a></nav>
+      <div class="who"><div>系統管理者<small>管理者</small></div><span class="btn-o">登出</span></div>
+    </div>
+  </header>
+  <main>
+    <h1>實證台</h1>
+    <p class="src">資料來源：1_訂單+ (Superstore Taiwan - Traditional Chinese _v10)</p>
+    <div class="ask">上一季哪個客戶別類表現最好？</div>
+    <div class="ctl"><div>Enter 送出，Shift+Enter 換行<label><i></i>略過快取（現算一次）</label></div><span class="send">送出</span></div>
+    <p class="sugg">試試這些問題</p>
+    <div class="chips"><span>哪個客戶別類的銷售金額最高？</span><span>各產品分類的利潤是多少？</span><span>哪個區域表現最好？</span></div>
+
+    <div class="meta"><span class="pill blue">路由：n8n 判斷 · 兩側共用</span><span class="pill">快取未命中 · 現算</span><span class="pill">資料新鮮度：今日 09:12 更新</span></div>
+    <p class="diff"><strong>兩側用了不同的計算式 —— 語意層造成了差異。</strong><span>（單次觀察。要據以宣稱語意層的效果，需要多次執行的一致性。）</span></p>
+
+    <div class="cols">
+      <section class="panel">
+        <p class="ph">左側 · 無語意層 <em class="g">基準</em></p>
+        <p class="psub">基準：只有 Tableau 的中介資料</p>
+        <p class="lbl">結論</p>
+        <p class="concl">上一季銷售金額最高的客戶別類是 <b>消費者</b>，約 NT$1,158 萬，明顯高於公司與家庭辦公室。</p>
+        <p class="lbl">計算過程</p>
+        <pre>SUM([銷售金額])  依 [客戶別類]
+篩選 [訂單日期] = 上一季</pre>
+        <table><tr><th>客戶別類</th><th>銷售金額</th></tr>
+          <tr><td>消費者</td><td>11,580,000</td></tr><tr><td>公司</td><td>7,090,000</td></tr><tr><td>家庭辦公室</td><td>4,260,000</td></tr></table>
+        <p class="lbl">視覺化</p>
+        <div class="chart"><p class="ct">銷售金額（NT$）<small>依客戶別類</small></p>
+          <div class="row"><span>消費者</span><b style="--w:100%"></b><span>1,158 萬</span></div>
+          <div class="row"><span>公司</span><b style="--w:61%"></b><span>709 萬</span></div>
+          <div class="row"><span>家庭辦公室</span><b style="--w:37%"></b><span>426 萬</span></div>
+        </div>
+        <p class="lbl">推理理由</p>
+        <div class="why"><p>用到的欄位：客戶別類、銷售金額、訂單日期</p><p>套用的業務規則：（無）</p><p class="warn">⚠「表現」沒有定義，預設以銷售金額比較</p><p>3 步 · 1 次查詢</p></div>
+      </section>
+
+      <section class="panel ok">
+        <p class="ph">右側 · 有語意層 <em class="v">語意層 v3</em></p>
+        <p class="psub">業務規則 2 條 · 欄位說明已套用</p>
+        <p class="lbl">結論</p>
+        <p class="concl">依指標字典，「表現」以利潤率計算。上一季利潤率最高的是 <b>家庭辦公室</b>（14.0%），消費者最低（11.5%）。</p>
+        <p class="lbl">計算過程</p>
+        <pre>SUM([利潤]) / SUM([銷售金額])  依 [客戶別類]
+篩選 [訂單日期] = 上一季</pre>
+        <table><tr><th>客戶別類</th><th>利潤率</th></tr>
+          <tr><td>家庭辦公室</td><td>14.0%</td></tr><tr><td>公司</td><td>13.0%</td></tr><tr><td>消費者</td><td>11.5%</td></tr></table>
+        <p class="lbl">視覺化</p>
+        <div class="chart"><p class="ct">利潤率（%）<small>依客戶別類</small></p>
+          <div class="row"><span>家庭辦公室</span><b style="--w:100%"></b><span>14.0%</span></div>
+          <div class="row"><span>公司</span><b style="--w:93%"></b><span>13.0%</span></div>
+          <div class="row"><span>消費者</span><b style="--w:82%"></b><span>11.5%</span></div>
+        </div>
+        <p class="lbl">推理理由</p>
+        <div class="why"><p>用到的欄位：客戶別類、利潤、銷售金額、訂單日期</p><p>套用的業務規則：區隔表現以利潤率計算，不以銷售金額評估</p><p>4 步 · 1 次查詢</p></div>
+      </section>
+    </div>
+    <p class="foot">示意畫面・數字為範例</p>
+  </main>
+</div>
+</body>
+</html>
